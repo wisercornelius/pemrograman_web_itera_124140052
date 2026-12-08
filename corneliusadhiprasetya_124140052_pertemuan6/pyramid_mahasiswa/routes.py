@@ -1,0 +1,23 @@
+def includeme(config):
+    config.add_route("mahasiswa_list", "/api/mahasiswa", request_method="GET")
+    config.add_route("mahasiswa_create", "/api/mahasiswa", request_method="POST")
+    config.add_route("mahasiswa_detail", "/api/mahasiswa/{id}", request_method="GET")
+    config.add_route("mahasiswa_update", "/api/mahasiswa/{id}", request_method="PUT")
+    config.add_route("mahasiswa_delete", "/api/mahasiswa/{id}", request_method="DELETE")
+    config.add_route("matakuliah_list", "/api/matakuliah", request_method="GET")
+    config.add_route("matakuliah_create", "/api/matakuliah", request_method="POST")
+    config.add_route("matakuliah_detail", "/api/matakuliah/{id}", request_method="GET")
+    config.add_route("matakuliah_update", "/api/matakuliah/{id}", request_method="PUT")
+    config.add_route("matakuliah_delete", "/api/matakuliah/{id}", request_method="DELETE")
+
+    config.add_view(".views.mahasiswa.list_mahasiswa", route_name="mahasiswa_list", request_method="GET", renderer="json")
+    config.add_view(".views.mahasiswa.create_mahasiswa", route_name="mahasiswa_create", request_method="POST", renderer="json")
+    config.add_view(".views.mahasiswa.get_mahasiswa", route_name="mahasiswa_detail", request_method="GET", renderer="json")
+    config.add_view(".views.mahasiswa.update_mahasiswa", route_name="mahasiswa_update", request_method="PUT", renderer="json")
+    config.add_view(".views.mahasiswa.delete_mahasiswa", route_name="mahasiswa_delete", request_method="DELETE", renderer="json")
+
+    config.add_view(".views.matakuliah.list_matakuliah", route_name="matakuliah_list", request_method="GET", renderer="json")
+    config.add_view(".views.matakuliah.create_matakuliah", route_name="matakuliah_create", request_method="POST", renderer="json")
+    config.add_view(".views.matakuliah.get_matakuliah", route_name="matakuliah_detail", request_method="GET", renderer="json")
+    config.add_view(".views.matakuliah.update_matakuliah", route_name="matakuliah_update", request_method="PUT", renderer="json")
+    config.add_view(".views.matakuliah.delete_matakuliah", route_name="matakuliah_delete", request_method="DELETE", renderer="json")
